@@ -39,6 +39,8 @@ __exportStar(require("./InvalidRequestError"), exports);
 __exportStar(require("./MissingInformationError"), exports);
 __exportStar(require("./ManagedError"), exports);
 __exportStar(require("./UnmanagedError"), exports);
+__exportStar(require("./TransactionUpdateFeedback"), exports);
+__exportStar(require("./TransactionUpdate"), exports);
 __exportStar(require("./AchPaymentMethod"), exports);
 __exportStar(require("./CreditCardPaymentMethod"), exports);
 __exportStar(require("./WirePaymentMethod"), exports);

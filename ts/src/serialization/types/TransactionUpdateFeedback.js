@@ -37,7 +37,7 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TransactionUpdateFeedback = void 0;
-const core = __importStar(require("../../../../core"));
+const core = __importStar(require("../../core"));
 exports.TransactionUpdateFeedback = core.serialization.enum_([
     "SETTLED",
     "ACCEPTED",

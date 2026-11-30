@@ -4,7 +4,6 @@ export { ExecutePaymentTransaction } from "./ExecutePaymentTransaction";
 export { ExecuteTransferTransaction } from "./ExecuteTransferTransaction";
 export { ExecuteTradeTransaction } from "./ExecuteTradeTransaction";
 export { ExecuteMintTransaction } from "./ExecuteMintTransaction";
-export { TransactionUpdate } from "./TransactionUpdate";
 export { TransactionAction } from "./TransactionAction";
 export { ExecuteStakeTransaction } from "./ExecuteStakeTransaction";
 export { ExecuteUnstakeTransaction } from "./ExecuteUnstakeTransaction";
