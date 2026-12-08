@@ -23,6 +23,8 @@ export * from "./InvalidRequestError";
 export * from "./MissingInformationError";
 export * from "./ManagedError";
 export * from "./UnmanagedError";
+export * from "./TransactionUpdateFeedback";
+export * from "./TransactionUpdate";
 export * from "./AchPaymentMethod";
 export * from "./CreditCardPaymentMethod";
 export * from "./WirePaymentMethod";

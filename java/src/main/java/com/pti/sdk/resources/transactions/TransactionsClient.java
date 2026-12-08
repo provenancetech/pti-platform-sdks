@@ -26,7 +26,6 @@ import com.pti.sdk.resources.transactions.requests.ExecuteTransferTransaction;
 import com.pti.sdk.resources.transactions.requests.ExecuteUnstakeTransaction;
 import com.pti.sdk.resources.transactions.requests.ExecuteWithdrawalTransaction;
 import com.pti.sdk.resources.transactions.requests.TransactionAction;
-import com.pti.sdk.resources.transactions.requests.TransactionUpdate;
 import com.pti.sdk.types.InvalidRequestError;
 import com.pti.sdk.types.ObjectReference;
 import com.pti.sdk.types.OneOfAssessmentValidationError;
@@ -845,90 +844,6 @@ public class TransactionsClient {
       ResponseBody responseBody = response.body();
       if (response.isSuccessful()) {
         return;
-      }
-      String responseBodyString = responseBody != null ? responseBody.string() : "{}";
-      try {
-        switch (response.code()) {
-          case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, InvalidRequestError.class));
-          case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, UnmanagedError.class));
-          case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class));
-          case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class));
-        }
-      }
-      catch (JsonProcessingException ignored) {
-        // unable to map error response, throwing generic error
-      }
-      throw new PTIClientApiException("Error with status code " + response.code(), response.code(), ObjectMappers.JSON_MAPPER.readValue(responseBodyString, Object.class));
-    }
-    catch (IOException e) {
-      throw new PTIClientException("Network error executing HTTP request", e);
-    }
-  }
-
-  /**
-   * This endpoint allows adding feedback information to an existing transaction. Here are the possible feedback values with their meaning:
-   * <p>| Feedback | Meaning |
-   * |----------|---------|
-   * | <code>ACCEPTED</code> | The transaction was accepted by the processor and is deemed to be in a pending state. This feedback is not a final state and should be followed by antoher feedback such as <code>SETTLED</code> or <code>CANCELLED</code> |
-   * | <code>PENDING_SETTLEMENT</code> | A trade transaction is being processed by the processor  and is awaiting settlement.
-   * | <code>SETTLED</code>  | The transaction was accepted and fully finalized by the processor. The transfer of value has occured. |
-   * | <code>CANCELLED</code>  | The transaction was accepted but cancelled prior to being settled |
-   * | <code>AWAITING_PAYMENT</code> | A deposit transaction is being processed and is in a state where it is waiting for the user to complete the payment by funding the target address provided or making a deposit using the specified payment method. |
-   * | <code>REJECTED</code> | The transaction was declined by the processor |
-   * | <code>REFUNDED</code> | An intentional, settled transaction was refunded |
-   * | <code>CHARGED_BACK</code> | A settled transaction was disputed and refunded |
-   * | <code>ERROR</code> | The processor returned an error, the transaction is assumed to be non existent from the processor standpoint |
-   * | <code>RETURNED</code> | The transaction could not be processed and will be returned to the originating bank.</p>
-   */
-  public ObjectReference provideFeedback(String requestId, TransactionUpdate request) {
-    return provideFeedback(requestId,request,null);
-  }
-
-  /**
-   * This endpoint allows adding feedback information to an existing transaction. Here are the possible feedback values with their meaning:
-   * <p>| Feedback | Meaning |
-   * |----------|---------|
-   * | <code>ACCEPTED</code> | The transaction was accepted by the processor and is deemed to be in a pending state. This feedback is not a final state and should be followed by antoher feedback such as <code>SETTLED</code> or <code>CANCELLED</code> |
-   * | <code>PENDING_SETTLEMENT</code> | A trade transaction is being processed by the processor  and is awaiting settlement.
-   * | <code>SETTLED</code>  | The transaction was accepted and fully finalized by the processor. The transfer of value has occured. |
-   * | <code>CANCELLED</code>  | The transaction was accepted but cancelled prior to being settled |
-   * | <code>AWAITING_PAYMENT</code> | A deposit transaction is being processed and is in a state where it is waiting for the user to complete the payment by funding the target address provided or making a deposit using the specified payment method. |
-   * | <code>REJECTED</code> | The transaction was declined by the processor |
-   * | <code>REFUNDED</code> | An intentional, settled transaction was refunded |
-   * | <code>CHARGED_BACK</code> | A settled transaction was disputed and refunded |
-   * | <code>ERROR</code> | The processor returned an error, the transaction is assumed to be non existent from the processor standpoint |
-   * | <code>RETURNED</code> | The transaction could not be processed and will be returned to the originating bank.</p>
-   */
-  public ObjectReference provideFeedback(String requestId, TransactionUpdate request,
-      RequestOptions requestOptions) {
-    HttpUrl httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
-
-      .addPathSegments("transactions")
-      .addPathSegment(requestId)
-      .addPathSegments("updates")
-      .build();
-    RequestBody body;
-    try {
-      body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
-    }
-    catch(JsonProcessingException e) {
-      throw new PTIClientException("Failed to serialize request", e);
-    }
-    Request okhttpRequest = new Request.Builder()
-      .url(httpUrl)
-      .method("POST", body)
-      .headers(Headers.of(clientOptions.headers(requestOptions)))
-      .addHeader("Content-Type", "application/json")
-      .addHeader("Accept", "application/json")
-      .build();
-    OkHttpClient client = clientOptions.httpClient();
-    if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
-      client = clientOptions.httpClientWithTimeout(requestOptions);
-    }
-    try (Response response = client.newCall(okhttpRequest).execute()) {
-      ResponseBody responseBody = response.body();
-      if (response.isSuccessful()) {
-        return ObjectMappers.JSON_MAPPER.readValue(responseBody.string(), ObjectReference.class);
       }
       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
       try {
