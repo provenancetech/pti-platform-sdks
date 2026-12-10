@@ -27,6 +27,6 @@
     "url-join": "4.0.1"
   },
   "resolutions": {
-    "node-forge": "^1.4.3"
+    "node-forge": "^1.4.4"
   }
 }
