@@ -55,5 +55,9 @@ exports.TransactionStatus = core.serialization.enum_([
     "REFUNDED",
     "RETURNED",
     "PENDING_SETTLEMENT",
+    "CLEARING_FUNDS",
+    "REVERSED",
     "PROCESSED",
+    "STAKED",
+    "UNSTAKED",
 ]);

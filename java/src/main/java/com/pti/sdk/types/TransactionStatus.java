@@ -40,7 +40,15 @@ public enum TransactionStatus {
 
   PENDING_SETTLEMENT("PENDING_SETTLEMENT"),
 
-  PROCESSED("PROCESSED");
+  CLEARING_FUNDS("CLEARING_FUNDS"),
+
+  REVERSED("REVERSED"),
+
+  PROCESSED("PROCESSED"),
+
+  STAKED("STAKED"),
+
+  UNSTAKED("UNSTAKED");
 
   private final String value;
 

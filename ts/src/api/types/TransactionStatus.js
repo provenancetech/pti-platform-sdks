@@ -21,5 +21,9 @@ exports.TransactionStatus = {
     Refunded: "REFUNDED",
     Returned: "RETURNED",
     PendingSettlement: "PENDING_SETTLEMENT",
+    ClearingFunds: "CLEARING_FUNDS",
+    Reversed: "REVERSED",
     Processed: "PROCESSED",
+    Staked: "STAKED",
+    Unstaked: "UNSTAKED",
 };
